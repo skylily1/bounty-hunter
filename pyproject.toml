@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bounty-hunter"
+version = "0.1.0"
+description = "AI-powered bug bounty hunting with continuous learning"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Agent Builder Team" }
+]
+keywords = ["security", "bug-bounty", "vulnerability", "ai", "machine-learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+scanner = [
+    "agent-builder>=1.0.0",  # Optional deep scanning integration
+]
+
+[project.scripts]
+bounty-hunter = "bounty_hunter.cli.main:app"
+bh = "bounty_hunter.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/skylily1/bounty-hunter"
+Documentation = "https://github.com/skylily1/bounty-hunter#readme"
+Repository = "https://github.com/skylily1/bounty-hunter"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bounty_hunter"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
